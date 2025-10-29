@@ -16,13 +16,11 @@ public class PlaySudoku {
     public static void main(String[] args) {
         String path = "/Users/jonahangelo/Desktop/data1-1-1.sdk";
         try {
-            SudokuBoard board = new SudokuBoard(path);
+            MySudokuBoard board = new MySudokuBoard(path);
             System.out.println(board);
             } catch (IllegalArgumentException e) {
                 System.err.println("Input format problem: " + e.getMessage());
-            } catch (IOException e) {
-                System.err.println("Could not read file: " + e.getMessage());
-            }
+            } 
     }
     
     /* Output: 
