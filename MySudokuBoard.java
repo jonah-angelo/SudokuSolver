@@ -207,7 +207,89 @@ public class MySudokuBoard {
         }
         return mini;
     }
+    /**
+    * Method uses helper methods findEmpty(), and isSafe() to recursively solve the board.
+    *
+    * Preconditions:
+    *  - The suduoku board is a 9x9 array
+    *  - Each element in the array is a valid integer value 0-9
+    *  - The initial board is valid according to sudoku rules.
+    * Postconditions:
+    *  - Returns true if the sudoku board contains the digits (0-9) in each row, column, 
+        3x3 sub square without violating the rules.
+    *  - Returns false if the boards initial or modified state violates any of the rules.
+    */
+    public boolean solve(){
+        if (!isValid()) return false;
+        if (isSolved()) return true;
 
+        int[] empty = findEmptySpot();
+        if(empty == null) return false;
+
+        int row = empty[0];
+        int col = empty[1];
+
+        for(int num = 1; num <= 9; num++){
+            if(isSafe(row, col, num)) {
+                board[row][col] = num;
+                if(solve()) return true;
+                board[row][col] = 0;
+            }
+        }
+        return false;
+    }
+
+    /**
+    * Method checks the rows, columns, and subsquares as it's iterating to ensure the number being placed
+    isn't equal to a number in that row,  column, or subsquare.
+    *
+    * Preconditions:
+    *  - The suduoku board is a 9x9 array representing the current state
+    *  - The number is between 1 and 9 inclusive.
+    * Postconditions:
+    *  - Returns true if the number is not in the same row, column, or subsquare.
+    *  - Returns false if it does appear in any of those loactions.
+    */
+    private boolean isSafe (int row, int col, int num){
+        for(int i = 0; i < 9; i++){
+            if (board[row][i] == num){
+                return false;
+            }
+            if (board[i][col] == num){
+                return false;
+            }
+        }
+
+        int r = (row / 3) * 3, c = (col / 3) * 3;
+        for (int i = 0; i < 3; i++) {
+            for(int j = 0; j < 3; j++){
+                if (board[r + i][c + j] == num) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+    * Method finds an empty spot by scanning the rows and columns 
+    *
+    * Preconditions:
+    *  - The suduoku board is a 9x9 array representing the current state 
+    *  - 0 is considered an empty spot.
+    * Postconditions:
+    *  - Returns an array with 2 elements {row, col} providing the location of an empty spot
+        on the board.
+    *  - Returns null if the board is completely full
+    */
+    private int[] findEmptySpot() {
+        for (int row = 0; row < 9; row++ ) {
+            for(int col = 0; col < 9; col++) {
+                if (board[row][col]  == 0) return new int[]{row,col};
+            }
+        }
+        return null;
+    }
     /**
      * The styling for the board is created 
      *
@@ -248,3 +330,35 @@ Checking row&col violating board...passed.
 Checking mini-square violating board...passed.
 **** HORRAY: ALL TESTS PASSED ****
  */
+
+ 
+ /*
+  * Initial board
+*34|678|912
+*72|195|348
+198|342|567
+---+---+---
+**9|*61|423
+*26|853|791
+*13|924|*56
+---+---+---
+*61|537|284
+*8*|419|635
+345|*86|179
+
+
+Solving board...SOLVED in 0.001 seconds.
+
+534|678|912
+672|195|348
+198|342|567
+---+---+---
+859|761|423
+426|853|791
+713|924|856
+---+---+---
+961|537|284
+287|419|635
+345|286|179
+  */
+

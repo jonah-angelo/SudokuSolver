@@ -2,7 +2,6 @@
 // CS 143
 // HW #1: Sudoku #1
 // This program instantiates a sudoku board and prints it with error handling
-import java.io.IOException;
 
  /**
      * Instantiates and prints game board
